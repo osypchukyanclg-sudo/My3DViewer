@@ -8,11 +8,15 @@ find_package(glm CONFIG REQUIRED)
 find_package(glfw3 CONFIG REQUIRED)
 
 add_executable(My3DViewer
-    main.cpp
+    src/main.cpp
+    src/ViewerWindow.cpp
+    src/OpenglRenderSystem.cpp
+    src/GeometryPrimitives.cpp
     external/glad/src/glad.c
 )
 
 target_include_directories(My3DViewer PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/external/glad/include
 )
 
